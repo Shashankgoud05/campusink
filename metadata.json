@@ -1,0 +1,6 @@
+{
+  "name": "CampusInk",
+  "description": "Universal smart printing ecosystem. Connect your printer, scan a QR code, and print documents directly from your smartphone with no mobile app required.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

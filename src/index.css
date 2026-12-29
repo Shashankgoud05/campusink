@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #F7F9FF;
+  --color-surface: #FFFFFF;
+  --color-elevated: #EDF2FF;
+  --color-ink: #070E2E;
+  --color-muted: #445175;
+  --color-blue-brand: #0B27E5;
+  --color-blue-bright: #2563EB;
+  --color-blue-deep: #07199C;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F7F9FF;
+    color: #070E2E;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #F7F9FF;
+    color: #070E2E;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F9FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(7, 14, 46, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 39, 229, 0.65);
+}
+
+/* Subtle architectural grid background for non-WebGL panels */
+.ci-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 39, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 39, 229, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #0B27E5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
